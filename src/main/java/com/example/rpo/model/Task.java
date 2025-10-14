@@ -10,13 +10,11 @@ import java.util.List;
 @Entity
 @Table(name = "tasks")
 public class Task {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    private String title;
-    private double rating;
+    private String name;
+    private String status;
 
     @ManyToOne
     @JoinColumn(name = "user_id")
@@ -25,8 +23,8 @@ public class Task {
     @ManyToMany
     @JoinTable(
             name = "task_project",
-            joinColumns = @JoinColumn(name = "task_id"),
-            inverseJoinColumns = @JoinColumn(name = "project_id")
+            joinColumns = @JoinColumn(name  = "task_id"),
+            inverseJoinColumns = @JoinColumn( name = "project_id")
     )
     private List<Project> projects;
 }

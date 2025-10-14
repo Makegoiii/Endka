@@ -10,8 +10,8 @@ import java.util.List;
 @NoArgsConstructor
 public class TaskDTO {
     private Long id;
-    private String title;
-    private double rating;
+    private String name;
+    private String status;
     private UserDTO user;
     private List<ProjectDTO> projects;
 }

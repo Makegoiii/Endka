@@ -27,15 +27,14 @@ public class UserService {
 
     public UserDTO getById(Long id){
         return userMapper.toDto(userRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("No user with this id" + id)));
+                .orElseThrow(()-> new RuntimeException("oshibka" + id)));
     }
 
     public UserDTO update(Long id, UserDTO userDTO){
         User existing = userRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("No developer with this id" + id));
-
+                .orElseThrow(()-> new RuntimeException("oshibka" + id));
         existing.setName(userDTO.getName());
-        existing.setCountry(userDTO.getCountry());
+        existing.setSurname(userDTO.getSurname());
         User updated = userRepository.save(existing);
 
         return userMapper.toDto(updated);

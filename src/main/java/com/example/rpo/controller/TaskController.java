@@ -16,22 +16,18 @@ public class TaskController {
     public TaskDTO createTask(@RequestBody TaskDTO taskDTO){
         return taskService.create(taskDTO);
     }
-
     @GetMapping
     public List<TaskDTO> getAllTasks(){
         return taskService.getAll();
     }
-
     @GetMapping("/{id}")
     public TaskDTO getById(@PathVariable Long id){
         return taskService.getById(id);
     }
-
     @PutMapping("/{id}")
     public TaskDTO updateById(@PathVariable Long id, @RequestBody TaskDTO taskDTO){
         return taskService.update(id, taskDTO);
     }
-
     @DeleteMapping("/{id}")
     public void deleteById(@PathVariable Long id){
         taskService.delete(id);

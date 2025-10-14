@@ -10,5 +10,5 @@ import lombok.NoArgsConstructor;
 public class ProjectDTO {
     private Long id;
     private String name;
-    private String manufacturer;
+    private String type;
 }

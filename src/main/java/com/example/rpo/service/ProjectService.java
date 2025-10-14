@@ -6,7 +6,6 @@ import com.example.rpo.model.Project;
 import com.example.rpo.repository.ProjectRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
@@ -18,7 +17,6 @@ public class ProjectService {
     public ProjectDTO create(ProjectDTO projectDTO){
         Project project = projectMapper.toEntity(projectDTO);
         Project saved = projectRepository.save(project);
-
         return projectMapper.toDto(saved);
     }
 
@@ -28,17 +26,15 @@ public class ProjectService {
 
     public ProjectDTO getById(Long id){
         return projectMapper.toDto(projectRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("No platform with this id" + id)));
+                .orElseThrow(()-> new RuntimeException("oshibka" + id)));
     }
 
-    public ProjectDTO update(Long id, ProjectDTO platformDTO){
+    public ProjectDTO update(Long id, ProjectDTO projectDTO){
         Project existing = projectRepository.findById(id)
-                .orElseThrow(()-> new RuntimeException("No platform with this id" + id));
-
-        existing.setName(platformDTO.getName());
-        existing.setManufacturer(platformDTO.getManufacturer());
+                .orElseThrow(()-> new RuntimeException("oshibka" + id));
+        existing.setName(projectDTO.getName());
+        existing.setType(projectDTO.getType());
         Project updated = projectRepository.save(existing);
-
         return projectMapper.toDto(updated);
     }
 
