@@ -2,6 +2,8 @@ package com.example.rpo.controller;
 import com.example.rpo.dto.UserDTO;
 import com.example.rpo.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -12,8 +14,9 @@ public class UserController {
     private final UserService userService;
 
         @PostMapping
-        public UserDTO createUser(@RequestBody UserDTO userDTO){
-            return userService.create(userDTO);
+        public ResponseEntity<?> createUser(@RequestBody UserDTO userDTO){
+            userService.createUser(userDTO);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
         @GetMapping
         public List<UserDTO> getAllUsers(){
@@ -25,8 +28,9 @@ public class UserController {
         }
 
         @PutMapping( "/{id}")
-        public UserDTO updateById(@PathVariable Long id, @RequestBody UserDTO userDTO ){
-            return userService.update(id, userDTO);
+        public ResponseEntity<?> updateById(@PathVariable Long id, @RequestBody UserDTO userDTO ){
+            userService.updateUser(id, userDTO);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
 
         @DeleteMapping("/{id}" )

@@ -2,6 +2,8 @@ package com.example.rpo.controller;
 import com.example.rpo.dto.TaskDTO;
 import com.example.rpo.service.TaskService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -13,8 +15,9 @@ public class TaskController {
     private final TaskService taskService;
 
     @PostMapping
-    public TaskDTO createTask(@RequestBody TaskDTO taskDTO){
-        return taskService.create(taskDTO);
+    public ResponseEntity<?> createTask(@RequestBody TaskDTO taskDTO){
+        taskService.create(taskDTO);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
     @GetMapping
     public List<TaskDTO> getAllTasks(){
@@ -25,9 +28,9 @@ public class TaskController {
         return taskService.getById(id);
     }
     @PutMapping("/{id}")
-    public TaskDTO updateById(@PathVariable Long id, @RequestBody TaskDTO taskDTO){
-        return taskService.update(id, taskDTO);
-    }
+    public ResponseEntity<?> updateById(@PathVariable Long id, @RequestBody TaskDTO taskDTO){
+        taskService.updateTask(id,taskDTO);
+        return new ResponseEntity<>(HttpStatus.OK);    }
     @DeleteMapping("/{id}")
     public void deleteById(@PathVariable Long id){
         taskService.delete(id);
